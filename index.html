@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ôn Thi Đọc Hiểu Lớp 3 – CK1 (KNTT)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .topbar-row {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--primary-dark);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .timer-pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .timer-pill.warn { background: var(--red-bg); color: var(--red); }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      padding: 0 14px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tab-btn.done:not(.active) {
+      background: var(--green-bg);
+      border-color: #86efac;
+      color: var(--green);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .exam-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .exam-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .exam-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .passage-card {
+      background: #fffdf7;
+      border: 1.5px solid #fde68a;
+    }
+    .passage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .passage-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #92400e;
+      margin: 0;
+    }
+    .passage-body {
+      max-height: 44vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .passage-body p {
+      margin: 0 0 10px;
+      text-indent: 18px;
+    }
+    .passage-body p:last-child { margin-bottom: 0; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-block { width: 100%; }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-num {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 15px;
+    }
+    .q-pts {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .q-pts.ok { background: var(--green-bg); color: var(--green); }
+    .q-pts.bad { background: var(--red-bg); color: var(--red); }
+    .q-pts.self { background: var(--amber-bg); color: var(--amber); }
+
+    .q-prompt {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 700;
+    }
+    .opt-btn.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tf-btn {
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .text-input, .essay-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    .text-input:focus, .essay-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .essay-input {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .explain-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .explain-box.ok { background: var(--green-bg); border-color: #86efac; color: #14532d; }
+    .explain-box.bad { background: var(--red-bg); border-color: #fca5a5; color: #7f1d1d; }
+    .explain-box.self { background: var(--amber-bg); border-color: #fcd34d; color: #78350f; }
+
+    .summary-card {
+      border: 2px solid var(--primary);
+      background: #f8faff;
+    }
+    .summary-score {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0;
+    }
+    .summary-sub {
+      font-size: 14px;
+      color: var(--text);
+      margin: 4px 0;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .bottom-inner {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">Đọc Hiểu Lớp 3 – CK1 (KNTT)</div>
+      <div id="timerPill" class="timer-pill">35:00</div>
+    </div>
+    <nav id="tabBar" class="tab-bar" aria-label="Chọn đề thi"></nav>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <div class="bottom-bar">
+    <div id="bottomActions" class="bottom-inner"></div>
+  </div>
+
+  <script src="data/manifest.js"></script>
+  <script>
+    (function () {
+      var manifest = window.EXAM_MANIFEST || [];
+      manifest.forEach(function (item) {
+        document.write('<script src="' + item.dataFile + '"><\/script>');
+      });
+    })();
+  </script>
+  <script>
+    const STORAGE_PREFIX = "doc_hieu_lop3_ck1_v1_";
+    const state = {
+      manifest: window.EXAM_MANIFEST || [],
+      activeId: (window.EXAM_MANIFEST && window.EXAM_MANIFEST[0] && window.EXAM_MANIFEST[0].id) || "de_1",
+      passageOpen: true,
+      exams: {},
+      timerHandle: null,
+      tickCount: 0
+    };
+
+    function fmtNum(n) {
+      return Number(n).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1").replace(".", ",");
+    }
+
+    function normText(s) {
+      return String(s || "").normalize("NFC").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function escHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getExamData(id) {
+      var m = state.manifest.find(function (x) { return x.id === id; });
+      return m ? window[m.globalVar] : null;
+    }
+
+    function getExamState(id) {
+      if (!state.exams[id]) {
+        var data = getExamData(id);
+        var defaultSec = ((data && data.durationMinutes) || 35) * 60;
+        var saved = null;
+        try {
+          var raw = localStorage.getItem(STORAGE_PREFIX + id);
+          if (raw) saved = JSON.parse(raw);
+        } catch (e) {}
+        state.exams[id] = {
+          answers: (saved && saved.answers) || {},
+          submitted: Boolean(saved && saved.submitted),
+          timeUp: Boolean(saved && saved.timeUp),
+          secondsLeft: (saved && typeof saved.secondsLeft === "number") ? saved.secondsLeft : defaultSec
+        };
+      }
+      return state.exams[id];
+    }
+
+    function saveExamState(id) {
+      var st = getExamState(id);
+      try {
+        localStorage.setItem(STORAGE_PREFIX + id, JSON.stringify({
+          answers: st.answers,
+          submitted: st.submitted,
+          timeUp: st.timeUp,
+          secondsLeft: st.secondsLeft
+        }));
+      } catch (e) {}
+    }
+
+    function formatTime(sec) {
+      var s = Math.max(0, Math.floor(sec));
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    function updateTimerUI() {
+      var pill = document.getElementById("timerPill");
+      if (!pill) return;
+      var st = getExamState(state.activeId);
+      pill.textContent = st.submitted ? "Đã nộp" : formatTime(st.secondsLeft);
+      pill.classList.toggle("warn", !st.submitted && st.secondsLeft <= 120);
+    }
+
+    function startTimer() {
+      if (state.timerHandle) clearInterval(state.timerHandle);
+      state.timerHandle = setInterval(function () {
+        var st = getExamState(state.activeId);
+        if (st.submitted) return;
+        if (st.secondsLeft > 0) {
+          st.secondsLeft -= 1;
+          state.tickCount += 1;
+          updateTimerUI();
+          if (state.tickCount % 5 === 0) saveExamState(state.activeId);
+        }
+        if (st.secondsLeft <= 0) {
+          st.secondsLeft = 0;
+          st.submitted = true;
+          st.timeUp = true;
+          saveExamState(state.activeId);
+          render();
+        }
+      }, 1000);
+    }
+
+    function gradeExam(data, st) {
+      var autoEarned = 0;
+      var autoTotal = 0;
+      var essayTotal = 0;
+      var essayCount = 0;
+      var autoDone = 0;
+      var autoCount = 0;
+      var perQ = {};
+
+      data.questions.forEach(function (q) {
+        var ans = st.answers[q.id];
+        if (q.type === "essay") {
+          essayTotal += q.points;
+          essayCount += 1;
+          perQ[q.id] = { kind: "essay" };
+          return;
+        }
+        autoTotal += q.points;
+        autoCount += 1;
+        var hasAns = ans !== undefined && ans !== null && String(ans).trim() !== "";
+        if (hasAns) autoDone += 1;
+        var ok = false;
+        if (q.type === "mc") {
+          ok = ans === q.answer;
+        } else if (q.type === "tf") {
+          ok = normText(ans) === normText(q.answer);
+        } else if (q.type === "fill_word") {
+          var v = normText(ans);
+          ok = (q.acceptedAnswers || []).some(function (a) { return normText(a) === v; });
+        }
+        if (ok) autoEarned += q.points;
+        perQ[q.id] = { kind: "auto", ok: ok, earned: ok ? q.points : 0 };
+      });
+
+      return {
+        autoEarned: autoEarned,
+        autoTotal: autoTotal,
+        autoDone: autoDone,
+        autoCount: autoCount,
+        essayTotal: essayTotal,
+        essayCount: essayCount,
+        perQ: perQ
+      };
+    }
+
+    function renderTabs() {
+      var bar = document.getElementById("tabBar");
+      if (!bar) return;
+      bar.innerHTML = state.manifest.map(function (m) {
+        var st = getExamState(m.id);
+        var cls = "tab-btn" + (m.id === state.activeId ? " active" : "") + (st.submitted ? " done" : "");
+        var check = st.submitted ? " ✓" : "";
+        return '<button class="' + cls + '" onclick="onSelectTab(\'' + m.id + '\')">' + escHtml(m.tabLabel) + check + '</button>';
+      }).join("");
+    }
+
+    function renderQuestion(q, st, gradeInfo) {
+      var val = st.answers[q.id];
+      var qRes = gradeInfo ? gradeInfo.perQ[q.id] : null;
+      var ptsCls = "q-pts";
+      var ptsText = fmtNum(q.points) + " điểm";
+
+      if (st.submitted && qRes) {
+        if (qRes.kind === "essay") {
+          ptsCls += " self";
+          ptsText = "Tự đối chiếu (" + fmtNum(q.points) + "đ)";
+        } else if (qRes.ok) {
+          ptsCls += " ok";
+          ptsText = "✓ +" + fmtNum(qRes.earned) + "/" + fmtNum(q.points) + "đ";
+        } else {
+          ptsCls += " bad";
+          ptsText = "✗ 0/" + fmtNum(q.points) + "đ";
+        }
+      }
+
+      var bodyHtml = "";
+      if (q.type === "mc") {
+        bodyHtml = '<div class="opt-list">' + q.options.map(function (opt, idx) {
+          var cls = "opt-btn";
+          if (st.submitted) {
+            if (idx === q.answer) cls += " correct";
+            else if (val === idx) cls += " wrong";
+          } else if (val === idx) {
+            cls += " selected";
+          }
+          var dis = st.submitted ? " disabled" : "";
+          return '<button class="' + cls + '"' + dis + ' onclick="onPickMC(\'' + q.id + '\',' + idx + ')">' + escHtml(opt) + '</button>';
+        }).join("") + '</div>';
+      } else if (q.type === "tf") {
+        bodyHtml = '<div class="tf-row">' + ["Đ", "S"].map(function (code) {
+          var label = code === "Đ" ? "Đ (Đúng)" : "S (Sai)";
+          var cls = "opt-btn tf-btn";
+          if (st.submitted) {
+            if (normText(code) === normText(q.answer)) cls += " correct";
+            else if (normText(val) === normText(code)) cls += " wrong";
+          } else if (normText(val) === normText(code)) {
+            cls += " selected";
+          }
+          var dis = st.submitted ? " disabled" : "";
+          return '<button class="' + cls + '"' + dis + ' onclick="onPickTF(\'' + q.id + '\',\'' + code + '\')">' + label + '</button>';
+        }).join("") + '</div>';
+      } else if (q.type === "fill_word") {
+        var disAttr = st.submitted ? " disabled" : "";
+        bodyHtml = '<input class="text-input" type="text" value="' + escHtml(val || "") + '" placeholder="' + escHtml(q.placeholder || "Nhập câu trả lời...") + '"' + disAttr + ' oninput="onInputText(\'' + q.id + '\', this.value)" />';
+      } else if (q.type === "essay") {
+        var disEssay = st.submitted ? " disabled" : "";
+        bodyHtml = '<textarea class="essay-input" placeholder="' + escHtml(q.placeholder || "Viết câu trả lời của em...") + '"' + disEssay + ' oninput="onInputText(\'' + q.id + '\', this.value)">' + escHtml(val || "") + '</textarea>';
+      }
+
+      var explainHtml = "";
+      if (st.submitted) {
+        if (q.type === "essay") {
+          explainHtml = '<div class="explain-box self"><strong>Đáp án gợi ý để tự đối chiếu:</strong> ' + escHtml(q.suggestedAnswer) + '</div>';
+        } else {
+          var exCls = (qRes && qRes.ok) ? "explain-box ok" : "explain-box bad";
+          explainHtml = '<div class="' + exCls + '">' + escHtml(q.explain || "") + '</div>';
+        }
+      }
+
+      return '<section class="card">' +
+        '<div class="q-head">' +
+          '<span class="q-num">Câu ' + q.number + '</span>' +
+          '<span class="' + ptsCls + '">' + ptsText + '</span>' +
+        '</div>' +
+        '<p class="q-prompt">' + escHtml(q.prompt) + '</p>' +
+        bodyHtml +
+        explainHtml +
+      '</section>';
+    }
+
+    function render() {
+      renderTabs();
+      updateTimerUI();
+
+      var data = getExamData(state.activeId);
+      var st = getExamState(state.activeId);
+      var app = document.getElementById("app");
+      var bottom = document.getElementById("bottomActions");
+      if (!data || !app || !bottom) return;
+
+      var gradeInfo = gradeExam(data, st);
+      var html = "";
+
+      if (st.submitted) {
+        var timeMsg = st.timeUp ? '<p class="summary-sub"><strong>Hết giờ làm bài – bài đã được nộp tự động.</strong></p>' : "";
+        html += '<section class="card summary-card">' +
+          timeMsg +
+          '<div class="summary-score">Trắc nghiệm & Điền từ: ' + fmtNum(gradeInfo.autoEarned) + ' / ' + fmtNum(gradeInfo.autoTotal) + ' điểm</div>' +
+          '<div class="summary-sub">Phần tự luận (' + gradeInfo.essayCount + ' câu – ' + fmtNum(gradeInfo.essayTotal) + ' điểm): xem đáp án gợi ý ở từng câu bên dưới để tự đối chiếu.</div>' +
+        '</section>';
+      }
+
+      html += '<section class="card exam-header">' +
+        '<h1 class="exam-title">' + escHtml(data.title) + '</h1>' +
+        '<div class="exam-meta">' + escHtml(data.source) + ' · Tổng ' + fmtNum(data.totalPoints) + ' điểm · ' + data.durationMinutes + ' phút</div>' +
+      '</section>';
+
+      var toggleText = state.passageOpen ? "Thu gọn" : "Mở bài đọc";
+      var passageBody = state.passageOpen
+        ? '<div class="passage-body">' + data.passageParagraphs.map(function (p) { return '<p>' + escHtml(p) + '</p>'; }).join("") + '</div>'
+        : '<div class="exam-meta">Bài đọc đang thu gọn — bấm "Mở bài đọc" để xem lại.</div>';
+
+      html += '<section class="card passage-card">' +
+        '<div class="passage-head">' +
+          '<h2 class="passage-title">Bài đọc: ' + escHtml(data.passageTitle) + '</h2>' +
+          '<button class="btn btn-outline btn-sm" onclick="onTogglePassage()">' + toggleText + '</button>' +
+        '</div>' +
+        passageBody +
+      '</section>';
+
+      data.questions.forEach(function (q) {
+        html += renderQuestion(q, st, st.submitted ? gradeInfo : null);
+      });
+
+      app.innerHTML = html;
+
+      if (st.submitted) {
+        bottom.innerHTML = '<button class="btn btn-primary btn-block" onclick="onResetExam()">Làm lại đề này</button>';
+      } else {
+        bottom.innerHTML =
+          '<button class="btn btn-outline" onclick="onResetExam()">Làm lại</button>' +
+          '<button class="btn btn-primary" style="flex:1" onclick="onSubmitExam()">Nộp bài (' + gradeInfo.autoDone + '/' + gradeInfo.autoCount + ' câu chấm tự động)</button>';
+      }
+    }
+
+    window.onSelectTab = function (id) {
+      state.activeId = id;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    };
+
+    window.onTogglePassage = function () {
+      state.passageOpen = !state.passageOpen;
+      render();
+    };
+
+    window.onPickMC = function (qid, idx) {
+      var st = getExamState(state.activeId);
+      if (st.submitted) return;
+      st.answers[qid] = idx;
+      saveExamState(state.activeId);
+      render();
+    };
+
+    window.onPickTF = function (qid, code) {
+      var st = getExamState(state.activeId);
+      if (st.submitted) return;
+      st.answers[qid] = code;
+      saveExamState(state.activeId);
+      render();
+    };
+
+    window.onInputText = function (qid, val) {
+      var st = getExamState(state.activeId);
+      if (st.submitted) return;
+      st.answers[qid] = val;
+      saveExamState(state.activeId);
+    };
+
+    window.onSubmitExam = function () {
+      var data = getExamData(state.activeId);
+      var st = getExamState(state.activeId);
+      if (!data || st.submitted) return;
+      var gradeInfo = gradeExam(data, st);
+      if (gradeInfo.autoDone < gradeInfo.autoCount) {
+        var ok = confirm("Bạn mới làm " + gradeInfo.autoDone + "/" + gradeInfo.autoCount + " câu chấm tự động. Vẫn muốn nộp bài?");
+        if (!ok) return;
+      }
+      st.submitted = true;
+      st.timeUp = false;
+      saveExamState(state.activeId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    };
+
+    window.onResetExam = function () {
+      var data = getExamData(state.activeId);
+      var st = getExamState(state.activeId);
+      if (!data) return;
+      st.answers = {};
+      st.submitted = false;
+      st.timeUp = false;
+      st.secondsLeft = (data.durationMinutes || 35) * 60;
+      saveExamState(state.activeId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    };
+
+    render();
+    startTimer();
+  </script>
+</body>
+</html>
